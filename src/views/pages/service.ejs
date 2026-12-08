@@ -43,7 +43,7 @@
   <div class="container">
     <div class="section-head center reveal"><h2>Cocok untuk</h2></div>
     <div class="grid grid-3">
-      <% audience.forEach(function (x) { %><article class="card feat-card reveal"><span class="ico-box"><%- icon(svc.icon, 22) %></span><h3><%= x.title %></h3><p><%= x.text %></p></article><% }) %>
+      <% audience.forEach(function (x) { %><article class="card feat-card feat-plain reveal"><h3><%= x.title %></h3><p><%= x.text %></p></article><% }) %>
     </div>
   </div>
 </section>
