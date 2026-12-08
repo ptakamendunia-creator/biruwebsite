@@ -56,4 +56,12 @@ function addRealPortfolio(db) {
   });
 }
 
-module.exports = { reviseCopy, addRealPortfolio };
+// Contoh rancangan yang memakai nama merek atau instansi besar disembunyikan (published = 0),
+// supaya tidak terbaca sebagai klien. Tidak dihapus: bisa ditayangkan lagi lewat Admin.
+const BRAND_SAMPLES = ["Toyota Cibubur", "BYD", "Geely", "Indosat HiFi Fiber", "Indosat Hifi", "PT Asuransi Jiwa Manulife", "Kementerian Haji dan Umrah"];
+function hideBrandSamples(db) {
+  const hide = db.prepare("UPDATE portfolio SET published = 0 WHERE title = ? AND url = ''");
+  BRAND_SAMPLES.forEach(n => hide.run(n));
+}
+
+module.exports = { reviseCopy, addRealPortfolio, hideBrandSamples };

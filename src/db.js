@@ -169,7 +169,8 @@ CREATE TABLE audit_log (
 `
   },
   { name: '002_revisi_naskah_2026_12', run: (d) => require('./content-migrations').reviseCopy(d) },
-  { name: '003_portofolio_proyek_nyata', run: (d) => require('./content-migrations').addRealPortfolio(d) }
+  { name: '003_portofolio_proyek_nyata', run: (d) => require('./content-migrations').addRealPortfolio(d) },
+  { name: '004_sembunyikan_contoh_bermerek', run: (d) => require('./content-migrations').hideBrandSamples(d) }
 ];
 
 function migrate() {
