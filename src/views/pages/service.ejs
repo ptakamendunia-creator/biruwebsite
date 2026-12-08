@@ -12,7 +12,7 @@
         <a class="btn btn-primary" href="/kontak?layanan=<%= encodeURIComponent(svc.name) %>">Konsultasikan Layanan <%- icon('arrow', 14) %></a>
         <a class="btn btn-ghost" href="<%= wa('Halo ' + s.site_name + ', saya ingin konsultasi tentang ' + svc.name + '.') %>" target="_blank" rel="noopener noreferrer"><%- icon('whatsapp', 16) %> Chat WhatsApp</a>
       </div>
-      <ul class="hero-points"><li><%- icon('check-circle', 16) %> Desain profesional</li><li><%- icon('check-circle', 16) %> Responsif</li><li><%- icon('check-circle', 16) %> Dukungan teknis</li></ul>
+      <ul class="hero-points"><li><%- icon('check-circle', 16) %> Konsultasi gratis</li><li><%- icon('check-circle', 16) %> Tampil rapi di HP</li><li><%- icon('check-circle', 16) %> Harga dijelaskan di awal</li></ul>
     </div>
     <div class="hero-visual svc-visual" aria-hidden="true">
       <div class="browser">
@@ -26,16 +26,9 @@
           <span class="ico-box ico-xl"><%- icon(svc.icon, 54) %></span>
         </div>
       </div>
-      <div class="float-card"><span class="float-ico"><%- icon('check', 16) %></span><div><b>Siap untuk bisnis Anda</b><small>Responsif, aman, dan terstruktur</small></div></div>
+      <div class="float-card"><span class="float-ico"><%- icon('check', 16) %></span><div><b>Konsultasi gratis</b><small>Dibalas pada jam kerja</small></div></div>
     </div>
   </div>
-</section>
-
-<section class="section section-mist clients" id="klien">
-  <div class="container center"><span class="eyebrow">Industri yang kami layani</span><h2>Menjadi bagian dari perjalanan digital berbagai bisnis.</h2></div>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <% ['Perusahaan','UMKM & Bisnis','Lembaga & Organisasi','Kontraktor & Supplier','Konsultan & Profesional','Institusi Pendidikan','Toko Online','Komunitas'].concat(['Perusahaan','UMKM & Bisnis','Lembaga & Organisasi','Kontraktor & Supplier','Konsultan & Profesional','Institusi Pendidikan','Toko Online','Komunitas']).forEach(function (t) { %><span class="chip"><%= t %></span><% }) %>
-  </div></div>
 </section>
 
 <section class="section">
@@ -48,7 +41,7 @@
 <% if (audience.length) { %>
 <section class="section">
   <div class="container">
-    <div class="section-head center reveal"><h2>Dibangun untuk kebutuhan yang berbeda.</h2></div>
+    <div class="section-head center reveal"><h2>Cocok untuk</h2></div>
     <div class="grid grid-3">
       <% audience.forEach(function (x) { %><article class="card feat-card reveal"><span class="ico-box"><%- icon(svc.icon, 22) %></span><h3><%= x.title %></h3><p><%= x.text %></p></article><% }) %>
     </div>
@@ -59,7 +52,7 @@
 <% if (features.length) { %>
 <section class="section section-white">
   <div class="container">
-    <div class="section-head center reveal"><h2>Fitur dan kemampuan utama.</h2></div>
+    <div class="section-head center reveal"><h2>Yang Anda dapatkan</h2></div>
     <div class="grid grid-3">
       <% features.forEach(function (x) { %><article class="card feat-card reveal"><span class="ico-box"><%- icon('check-circle', 22) %></span><h3><%= x.title %></h3><p><%= x.text %></p></article><% }) %>
     </div>
@@ -70,7 +63,7 @@
 <% if (steps.length) { %>
 <section class="section section-mist">
   <div class="container">
-    <div class="section-head center reveal"><h2>Alur pengerjaan yang jelas.</h2></div>
+    <div class="section-head center reveal"><h2>Alur pengerjaan</h2></div>
     <ol class="steps">
       <% steps.forEach(function (st, i) { %><li class="step reveal"><span class="step-no">0<%= i + 1 %></span><h3><%= st.title %></h3><p><%= st.text %></p></li><% }) %>
     </ol>
@@ -83,13 +76,13 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow">Paket</span>
-      <h2>Tiga pilihan untuk skala kebutuhan yang berbeda.</h2>
-      <p class="lead">Rincian dan harga disesuaikan setelah konsultasi agar sesuai lingkup pekerjaan.</p>
+      <h2>Pilih paket</h2>
+      <p class="lead">Harga berlaku untuk lingkup paket. Kalau Anda butuh lebih, kami hitung sebelum pekerjaan dimulai.</p>
     </div>
     <div class="grid grid-3 pricing">
       <% packages.forEach(function (p) { %>
         <article class="card price-card <%= p.highlight ? 'is-featured' : '' %> reveal">
-          <% if (p.highlight) { %><span class="badge">Paling dipilih</span><% } %>
+          <% if (p.highlight) { %><span class="badge">Paling lengkap</span><% } %>
           <h3><%= p.name %></h3>
           <p class="price"><%= p.price_label %></p>
           <p class="muted"><%= p.description %></p>
@@ -104,7 +97,7 @@
 
 <section class="section section-mist">
   <div class="container">
-    <div class="section-head center reveal"><h2>Contoh pendekatan untuk kebutuhan serupa.</h2></div>
+    <div class="section-head center reveal"><h2>Proyek lain yang kami kerjakan</h2></div>
     <div class="grid grid-3">
       <% portfolio.forEach(function (it) { %><%- include('../partials/portfolio-card', { it: it }) %><% }) %>
     </div>

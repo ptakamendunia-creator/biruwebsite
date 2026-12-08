@@ -5,15 +5,15 @@
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow">Kontak</span>
-    <h1>Mari Bicarakan <em>Kebutuhan Digital Anda.</em></h1>
-    <p class="lead">Mulai dari percakapan yang jelas. Ceritakan kebutuhan Anda dan kami akan membalas secepatnya pada jam kerja.</p>
+    <h1>Mari bicara <em>soal website Anda.</em></h1>
+    <p class="lead">Ceritakan usaha Anda dan apa yang Anda butuhkan. Kami balas pada jam kerja.</p>
   </div>
 </section>
 
 <section class="section section-mist">
   <div class="container contact-grid">
     <form class="card form-card reveal" id="contact-form" method="post" action="/api/contact" novalidate>
-      <h2 class="h3">Ceritakan kebutuhan Anda.</h2>
+      <h2 class="h3">Kirim pesan</h2>
       <input type="hidden" name="t" value="<%= formToken %>">
       <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><label for="f-name">Nama lengkap</label><input id="f-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name"><small class="err" data-for="name"></small></div>
@@ -35,7 +35,7 @@
 
     <aside class="contact-side reveal">
       <div class="card info-card">
-        <h3>Hubungi kami langsung</h3>
+        <h3>Lewat WhatsApp atau email</h3>
         <p class="f-line"><%- icon('whatsapp', 18) %> <a href="<%= wa('Halo ' + s.site_name + ', saya ingin konsultasi.') %>" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a></p>
         <p class="f-line"><%- icon('mail', 18) %> <a href="mailto:<%= s.contact_email %>"><%= s.contact_email %></a></p>
         <p class="f-line"><%- icon('clock', 18) %> <span><%= s.opening_hours %></span></p>

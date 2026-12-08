@@ -1,13 +1,13 @@
-// Data awal. Semua naskah ditulis orisinal. Identitas bisnis = PLACEHOLDER, ganti lewat Admin > Pengaturan.
+// Data awal. Kontak dan alamat bisnis diatur lewat Admin > Pengaturan. Naskah dirapikan Desember 2026 (lihat src/legacy/seed-data-v1.js untuk versi sebelumnya).
 
 const settings = {
   site_name: 'Biru Website Indonesia',
-  legal_name: 'PT Biru Website Indonesia (placeholder)',
-  tagline: 'Website profesional untuk bisnis yang ingin tampil lebih meyakinkan.',
+  legal_name: 'PT Biru Website Indonesia',
+  tagline: 'Jasa pembuatan website dengan harga jelas. Domain, hosting, dan email perusahaan sudah termasuk di paket standar.',
   hero_eyebrow: 'Jasa Pembuatan Website',
-  hero_title_a: 'Website Profesional yang Mewakili',
-  hero_title_b: 'Kualitas Bisnis Anda.',
-  hero_text: 'Bangun kehadiran digital yang mencerminkan identitas dan keunggulan bisnis Anda. Kami merancang website dengan struktur jelas, tampilan rapi, dan pengalaman yang nyaman bagi pengunjung.',
+  hero_title_a: 'Website bisnis siap online dalam',
+  hero_title_b: '2 sampai 6 hari.',
+  hero_text: 'Landing page mulai Rp 500.000, company profile mulai Rp 1.500.000, toko online mulai Rp 2.500.000. Domain, hosting, SSL, dan email perusahaan sudah termasuk. Waktu pengerjaan dihitung sejak materi lengkap.',
   contact_email: 'halo@example.com',
   contact_phone: '+62 800-0000-0000',
   whatsapp: '6280000000000',
@@ -22,60 +22,58 @@ const settings = {
   youtube: '',
   ga_id: '',
   member_launch: '',
-  footer_note: 'Seluruh konten adalah contoh awal. Ganti dengan informasi bisnis Anda sebelum dipublikasikan.'
+  footer_note: ''
 };
 
 const pages = [
   { slug: 'home', title: 'Beranda', meta_title: 'Jasa Pembuatan Website Profesional | Biru Website Indonesia', meta_description: 'Jasa pembuatan website company profile, landing page, toko online, web application, dan hosting terkelola untuk bisnis, perusahaan, dan lembaga.' },
-  { slug: 'tentang-kami', title: 'Tentang Kami', meta_title: 'Tentang Biru Website Indonesia', meta_description: 'Kenali perusahaan pengembangan website, aplikasi, dan infrastruktur digital untuk bisnis, perusahaan, dan lembaga.' },
-  { slug: 'portofolio', title: 'Portofolio', meta_title: 'Portofolio Website | Biru Website Indonesia', meta_description: 'Contoh proyek website untuk company profile, landing page, toko online, dan kebutuhan bisnis lainnya.' },
-  { slug: 'testimoni', title: 'Testimoni', meta_title: 'Testimoni Klien | Biru Website Indonesia', meta_description: 'Pengalaman klien yang bekerja sama dengan kami dalam membangun website dan sistem digital.' },
-  { slug: 'artikel', title: 'Artikel & Panduan', meta_title: 'Artikel & Panduan Website | Biru Website Indonesia', meta_description: 'Panduan praktis seputar perencanaan, pembuatan, pengelolaan, dan pengembangan website bisnis.' },
-  { slug: 'kontak', title: 'Kontak', meta_title: 'Kontak Biru Website Indonesia', meta_description: 'Hubungi kami untuk konsultasi website dan kebutuhan digital melalui form, WhatsApp, atau email.' },
-  { slug: 'member', title: 'Member Area', meta_title: 'Member Area Segera Hadir | Biru Website Indonesia', meta_description: 'Member Area sedang dipersiapkan untuk mengelola layanan hosting, domain, dan email bisnis Anda.' },
+  { slug: 'tentang-kami', title: 'Tentang Kami', meta_title: 'Tentang Biru Website Indonesia', meta_description: 'Tentang Biru Website Indonesia: pembuat website dan sistem untuk bisnis, perusahaan, dan lembaga, dari landing page sampai aplikasi khusus.' },
+  { slug: 'portofolio', title: 'Portofolio', meta_title: 'Portofolio Website | Biru Website Indonesia', meta_description: 'Website yang sudah kami kerjakan: rental mobil, konsultan, komunitas, dan GPS tracker, ditambah contoh rancangan untuk bidang usaha lain.' },
+  { slug: 'testimoni', title: 'Testimoni', meta_title: 'Testimoni Klien | Biru Website Indonesia', meta_description: 'Testimoni klien Biru Website Indonesia.' },
+  { slug: 'artikel', title: 'Artikel & Panduan', meta_title: 'Artikel & Panduan Website | Biru Website Indonesia', meta_description: 'Panduan singkat memilih, menyiapkan, dan merawat website bisnis.' },
+  { slug: 'kontak', title: 'Kontak', meta_title: 'Kontak Biru Website Indonesia', meta_description: 'Hubungi Biru Website Indonesia lewat formulir, WhatsApp, atau email untuk konsultasi pembuatan website.' },
+  { slug: 'member', title: 'Member Area', meta_title: 'Member Area | Biru Website Indonesia', meta_description: 'Member Area Biru Website Indonesia sedang disiapkan.' },
   {
     slug: 'kebijakan-privasi', title: 'Kebijakan Privasi', meta_title: 'Kebijakan Privasi | Biru Website Indonesia',
-    meta_description: 'Kebijakan privasi mengenai pengumpulan, penggunaan, penyimpanan, dan perlindungan data pengguna.',
-    body_html: `<h2>Ruang Lingkup</h2>
-<p>Kebijakan ini menjelaskan bagaimana kami mengelola informasi yang Anda berikan saat menggunakan situs ini, termasuk melalui formulir kontak.</p>
-<h2>Data yang Kami Kelola</h2>
-<p>Kami menyimpan nama, alamat email, nomor telepon (jika diisi), layanan yang diminati, dan isi pesan yang Anda kirim. Alamat IP disimpan untuk pencegahan spam dan penyalahgunaan.</p>
-<h2>Penggunaan Data</h2>
-<p>Data digunakan untuk menanggapi pertanyaan Anda, menyusun penawaran, dan meningkatkan layanan. Data tidak dijual kepada pihak ketiga.</p>
-<h2>Penyimpanan dan Keamanan</h2>
-<p>Data disimpan pada server kami dengan pembatasan akses dan pencadangan berkala. Tidak ada metode penyimpanan yang sepenuhnya bebas risiko, namun kami menerapkan langkah yang wajar untuk melindungi data.</p>
-<h2>Cookie dan Analytics</h2>
-<p>Situs ini hanya memakai cookie yang diperlukan untuk area admin. Jika layanan analytics diaktifkan, penggunaannya akan dijelaskan pada bagian ini.</p>
+    meta_description: 'Data apa yang kami kumpulkan lewat situs ini, untuk apa dipakai, dan bagaimana Anda dapat meminta penghapusannya.',
+    body_html: `<h2>Data yang kami kumpulkan</h2>
+<p>Saat Anda mengisi formulir kontak, kami menerima nama, email, nomor telepon (jika diisi), layanan yang diminati, dan isi pesan. Alamat IP kami catat untuk mencegah spam.</p>
+<h2>Untuk apa data dipakai</h2>
+<p>Hanya untuk membalas pesan Anda, menyusun penawaran, dan memperbaiki layanan kami. Kami tidak menjual data Anda kepada pihak lain.</p>
+<h2>Penyimpanan</h2>
+<p>Data disimpan di server kami dengan akses terbatas dan dicadangkan secara berkala. Tidak ada sistem yang sepenuhnya bebas risiko, tetapi kami menjaganya dengan sewajarnya.</p>
+<h2>Cookie</h2>
+<p>Situs ini hanya memakai cookie yang diperlukan untuk area admin. Jika kami mengaktifkan alat analitik, penggunaannya akan ditulis di halaman ini.</p>
 <h2>Hak Anda</h2>
-<p>Anda dapat meminta akses, perbaikan, atau penghapusan data pribadi Anda dengan menghubungi kami melalui email pada halaman Kontak.</p>
-<p><em>Catatan: ini adalah naskah awal. Mintalah penasihat hukum meninjau dan menyesuaikannya dengan kondisi bisnis dan peraturan yang berlaku (termasuk UU Pelindungan Data Pribadi) sebelum dipublikasikan.</em></p>`
+<p>Anda dapat meminta salinan, perbaikan, atau penghapusan data Anda dengan menghubungi kami lewat email di halaman Kontak.</p>
+<p>Terakhir diperbarui: Desember 2026.</p>`
   },
   {
     slug: 'syarat-ketentuan', title: 'Syarat dan Ketentuan', meta_title: 'Syarat dan Ketentuan Layanan | Biru Website Indonesia',
-    meta_description: 'Syarat dan ketentuan layanan pembuatan website, termasuk pengerjaan, revisi, domain, hosting, dan dukungan.',
-    body_html: `<h2>Dasar Kerja Sama</h2>
-<p>Ruang lingkup, harga, jadwal, dan metode pembayaran disepakati secara tertulis sebelum pekerjaan dimulai.</p>
-<h2>Materi dan Pengerjaan</h2>
-<p>Klien menyediakan materi (logo, teks, foto) yang dibutuhkan dan bertanggung jawab atas keabsahan hak penggunaannya. Keterlambatan materi dapat memengaruhi jadwal.</p>
-<h2>Peninjauan dan Revisi</h2>
-<p>Revisi dilakukan pada masa peninjauan sesuai ruang lingkup yang disepakati. Permintaan di luar ruang lingkup dikerjakan berdasarkan kesepakatan terpisah.</p>
-<h2>Domain, Hosting, dan Akses</h2>
-<p>Domain dan akun layanan didaftarkan atas nama klien kecuali disepakati lain. Kami menyerahkan informasi akses yang diperlukan setelah pelunasan.</p>
-<h2>Setelah Website Aktif</h2>
-<p>Pembaruan konten setelah peluncuran menjadi tanggung jawab klien, kecuali tercakup dalam paket pemeliharaan yang disepakati.</p>
-<h2>Ketentuan Hukum</h2>
-<p>Perselisihan diselesaikan secara musyawarah. Jika tidak tercapai, diselesaikan sesuai hukum Republik Indonesia.</p>
-<p><em>Catatan: ini adalah naskah awal. Mintalah penasihat hukum meninjau dan menyesuaikannya sebelum dipublikasikan.</em></p>`
+    meta_description: 'Syarat layanan pembuatan website: kesepakatan, materi, revisi, domain dan hosting, serta dukungan setelah tayang.',
+    body_html: `<h2>Kesepakatan</h2>
+<p>Ruang lingkup, harga, jadwal, dan cara pembayaran disepakati tertulis sebelum pekerjaan dimulai.</p>
+<h2>Materi dari klien</h2>
+<p>Klien menyediakan logo, teks, dan foto, serta memastikan berhak memakainya. Materi yang terlambat dapat menggeser jadwal.</p>
+<h2>Revisi</h2>
+<p>Revisi dikerjakan selama masa peninjauan, sesuai lingkup yang disepakati. Permintaan di luar lingkup dikerjakan dengan kesepakatan terpisah.</p>
+<h2>Domain, hosting, dan akses</h2>
+<p>Domain dan akun layanan didaftarkan atas nama klien, kecuali disepakati lain. Informasi akses kami serahkan setelah pembayaran lunas.</p>
+<h2>Setelah tayang</h2>
+<p>Pembaruan isi setelah peluncuran menjadi tanggung jawab klien, kecuali tercakup dalam paket pemeliharaan yang disepakati.</p>
+<h2>Perselisihan</h2>
+<p>Kami utamakan penyelesaian lewat musyawarah. Bila tidak tercapai, berlaku hukum Republik Indonesia.</p>
+<p>Terakhir diperbarui: Desember 2026.</p>`
   }
 ];
 
 const std = {
   steps: [
-    ['Konsultasi', 'Membahas tujuan bisnis, target pengunjung, serta kebutuhan halaman dan fitur.'],
-    ['Perencanaan', 'Menyusun struktur halaman, alur navigasi, dan lingkup pekerjaan yang disepakati.'],
-    ['Produksi', 'Membangun desain dan fungsi berdasarkan materi serta arah visual yang disetujui.'],
-    ['Peninjauan', 'Meninjau hasil bersama Anda, mengolah masukan, dan menguji tampilan serta fungsi.'],
-    ['Peluncuran', 'Mengaktifkan website dan menyampaikan panduan pengelolaan serta jalur bantuan.']
+    ['Konsultasi', 'Kita bahas usaha Anda, siapa pengunjungnya, dan halaman apa saja yang perlu ada.'],
+    ['Perencanaan', 'Kami susun daftar halaman, alur menu, dan batas pekerjaan. Anda setujui sebelum desain dimulai.'],
+    ['Produksi', 'Desain dan pemrograman dikerjakan dengan logo, foto, dan naskah yang Anda kirim.'],
+    ['Peninjauan', 'Anda cek hasilnya di HP dan laptop, lalu kirim revisi. Kami perbaiki sampai sesuai.'],
+    ['Peluncuran', 'Website kami aktifkan di domain Anda, lalu kami jelaskan cara memperbarui isinya.']
   ]
 };
 
@@ -86,11 +84,11 @@ function pk(name, price, desc, features, highlight) {
 const services = [
   {
     slug: 'company-profile', name: 'Website Company Profile', icon: 'building',
-    summary: 'Hadirkan profil perusahaan, layanan, dan pengalaman dalam website yang terstruktur agar calon pelanggan dan mitra mengenal bisnis Anda.',
-    hero_title: 'Representasikan perusahaan Anda secara lebih profesional.',
-    hero_text: 'Website company profile yang menyampaikan siapa Anda, apa yang Anda tawarkan, dan bagaimana orang dapat menghubungi Anda.',
-    intro_title: 'Website yang membantu perusahaan tampil lebih jelas dan terpercaya.',
-    intro_text: 'Informasi perusahaan disusun ke dalam halaman yang jelas, dari profil, layanan, portofolio, hingga kontak, sehingga pengunjung cepat menemukan yang mereka cari.',
+    summary: 'Halaman profil usaha lengkap: tentang, layanan, portofolio, dan kontak. Mulai Rp 1.500.000, jadi sekitar 6 hari.',
+    hero_title: 'Company profile yang membuat calon klien yakin sebelum menghubungi.',
+    hero_text: 'Profil usaha, layanan, proyek yang sudah dikerjakan, dan cara menghubungi Anda, tersusun di satu website.',
+    intro_title: 'Calon klien biasanya mengecek website dulu.',
+    intro_text: 'Kalau informasinya lengkap dan rapi, mereka lebih mudah memutuskan untuk menelepon atau mengirim pesan. Karena itu kami susun profil, layanan, portofolio, dan kontak supaya mudah ditemukan.',
     meta_title: 'Jasa Website Company Profile | Biru Website Indonesia',
     meta_description: 'Website company profile profesional untuk bisnis, perusahaan, dan lembaga dengan domain, hosting, email bisnis, SEO dasar, dan SSL.',
     keyword: 'jasa website company profile',
@@ -104,11 +102,11 @@ const services = [
   },
   {
     slug: 'landing-page', name: 'Website Landing Page', icon: 'layout',
-    summary: 'Sampaikan penawaran produk, jasa, atau kampanye melalui halaman yang berfokus pada satu tujuan, dengan informasi dan langkah berikutnya yang jelas.',
-    hero_title: 'Satu halaman. Satu tujuan. Komunikasi yang lebih terarah.',
-    hero_text: 'Landing page untuk menyampaikan satu penawaran dengan jelas dan mengarahkan pengunjung ke satu tindakan.',
-    intro_title: 'Landing page yang dibangun untuk menyampaikan pesan dengan lebih fokus.',
-    intro_text: 'Setiap bagian punya peran: membuka dengan manfaat, menjelaskan bukti, lalu mengajak pengunjung mengambil langkah berikutnya.',
+    summary: 'Satu halaman untuk satu tujuan: menjual produk, menawarkan jasa, atau mengumpulkan pendaftar. Mulai Rp 500.000, jadi sekitar 2 hari.',
+    hero_title: 'Satu halaman, satu tujuan.',
+    hero_text: 'Landing page untuk satu penawaran dengan satu tombol utama, misalnya chat WhatsApp atau isi formulir.',
+    intro_title: 'Pengunjung langsung tahu harus berbuat apa.',
+    intro_text: 'Halaman dibuka dengan manfaat yang Anda tawarkan, dilanjutkan dengan bukti dan harga, lalu ditutup dengan ajakan yang jelas.',
     meta_title: 'Jasa Landing Page Profesional | Biru Website Indonesia',
     meta_description: 'Landing page custom untuk bisnis, produk, jasa, dan kampanye dengan desain profesional, domain, hosting, dan dukungan.',
     keyword: 'jasa landing page',
@@ -122,11 +120,11 @@ const services = [
   },
   {
     slug: 'toko-online', name: 'Website Toko Online', icon: 'cart',
-    summary: 'Tampilkan produk secara terorganisasi dan bantu pelanggan menemukan informasi sebelum membeli. Fitur pemesanan disesuaikan dengan kebutuhan bisnis.',
-    hero_title: 'Bangun sistem penjualan online yang bekerja lebih terstruktur.',
-    hero_text: 'Dari katalog, keranjang, hingga pesanan masuk, semuanya dikelola dari satu dashboard.',
-    intro_title: 'Lebih dari sekadar katalog produk.',
-    intro_text: 'Fondasi toko online untuk proses penjualan yang lebih rapi: produk, pembayaran, ongkos kirim, dan pemantauan pesanan.',
+    summary: 'Toko online dengan keranjang, pembayaran QRIS dan virtual account, cek ongkir, dan dashboard pesanan. Mulai Rp 2.500.000.',
+    hero_title: 'Toko online dengan pesanan yang bisa Anda pantau dari satu dashboard.',
+    hero_text: 'Pelanggan memilih produk, membayar, dan menghitung ongkir sendiri. Anda tinggal memproses pesanan yang masuk.',
+    intro_title: 'Dari katalog sampai pengiriman.',
+    intro_text: 'Produk, stok, pembayaran, ongkos kirim, dan status pesanan ada dalam satu sistem, jadi Anda tidak perlu mencatat ulang di tempat lain.',
     meta_title: 'Jasa Website Toko Online | Biru Website Indonesia',
     meta_description: 'Website toko online dengan katalog, checkout, integrasi pembayaran dan ongkos kirim, serta dashboard pengelolaan pesanan.',
     keyword: 'jasa website toko online',
@@ -141,11 +139,11 @@ const services = [
   },
   {
     slug: 'website-custom', name: 'Website Custom', icon: 'puzzle',
-    summary: 'Kembangkan website dengan fitur dan alur kerja khusus. Kebutuhan sistem serta integrasi dibahas agar pengembangan memiliki arah yang jelas.',
-    hero_title: 'Website yang dibangun mengikuti kebutuhan bisnis Anda.',
-    hero_text: 'Untuk kebutuhan yang tidak tertampung oleh paket standar: pencarian, direktori, booking, kalkulator, hingga integrasi API.',
-    intro_title: 'Tidak dibatasi oleh daftar fitur paket.',
-    intro_text: 'Kebutuhan dirumuskan lebih dulu, lalu diterjemahkan menjadi struktur, tampilan, dan fungsi yang jelas.',
+    summary: 'Untuk kebutuhan yang tidak masuk paket: booking, direktori, kalkulator, atau sambungan ke sistem lain. Harga dihitung setelah konsultasi.',
+    hero_title: 'Website dengan fitur yang Anda perlukan.',
+    hero_text: 'Pencarian, direktori, booking, kalkulator biaya, atau integrasi API. Kami tanyakan kebutuhannya dulu, baru hitung biayanya.',
+    intro_title: 'Tidak terbatas pada daftar fitur paket.',
+    intro_text: 'Kami mulai dengan menuliskan masalah yang ingin diselesaikan, lalu menentukan fitur dan tampilannya dari situ.',
     meta_title: 'Jasa Website Custom | Biru Website Indonesia',
     meta_description: 'Website dengan struktur, fungsi, alur, dan integrasi khusus yang dirancang sesuai kebutuhan bisnis dan pengalaman pengguna.',
     keyword: 'jasa website custom',
@@ -156,11 +154,11 @@ const services = [
   },
   {
     slug: 'portal-berita', name: 'Website Berita', icon: 'news',
-    summary: 'Dirancang untuk media, organisasi, dan portal informasi yang membutuhkan struktur artikel, kategori, pencarian, dan pengelolaan konten yang jelas.',
-    hero_title: 'Publikasi lebih cepat. Redaksi lebih terstruktur.',
-    hero_text: 'Portal berita dengan dashboard redaksi, kategori, multi-penulis, dan SEO yang disiapkan sejak awal.',
-    intro_title: 'Lebih dari sekadar blog. Dibangun untuk ritme publikasi yang terus berjalan.',
-    intro_text: 'Konten bergerak dari ide hingga publikasi dengan alur yang jelas dan mudah dikelola tim redaksi.',
+    summary: 'Website berita dengan dashboard redaksi, kategori, banyak penulis, dan pengaturan SEO. Mulai Rp 1.000.000.',
+    hero_title: 'Website berita yang mudah diisi tim redaksi.',
+    hero_text: 'Tulis, atur kategori, jadwalkan terbit, dan bagikan ke media sosial dari satu dashboard.',
+    intro_title: 'Dibuat untuk yang terbit rutin.',
+    intro_text: 'Artikel tidak dibatasi jumlahnya, penulis bisa lebih dari satu, dan setiap tulisan punya judul serta deskripsi untuk mesin pencari.',
     meta_title: 'Jasa Website Portal Berita | Biru Website Indonesia',
     meta_description: 'Portal berita dengan dashboard redaksi, artikel tanpa batas, multi-author, kategori, SEO, dan dukungan teknis.',
     keyword: 'jasa website portal berita',
@@ -174,11 +172,11 @@ const services = [
   },
   {
     slug: 'web-application', name: 'Web Application', icon: 'dashboard',
-    summary: 'Cocok untuk sistem internal maupun layanan digital yang membutuhkan dashboard, database, autentikasi, dan alur kerja custom melalui browser.',
-    hero_title: 'Sistem & dashboard berbasis web untuk operasional yang lebih terstruktur.',
-    hero_text: 'Aplikasi web untuk menjalankan proses bisnis: dari input data, persetujuan, hingga laporan.',
-    intro_title: 'Bukan sekadar website. Dibangun untuk menjalankan proses.',
-    intro_text: 'Modul disusun mengikuti cara sistem akan digunakan oleh timnya sehari-hari.',
+    summary: 'Aplikasi berbasis browser untuk operasional: dashboard, database, login, persetujuan, dan laporan. Harga dihitung per proyek.',
+    hero_title: 'Sistem berbasis web untuk pekerjaan yang sekarang masih manual.',
+    hero_text: 'Input data, persetujuan berjenjang, sampai laporan, dikerjakan sesuai cara tim Anda bekerja.',
+    intro_title: 'Dibuat mengikuti alur kerja tim Anda.',
+    intro_text: 'Kami mulai dari proses yang berjalan sekarang, lalu menentukan modul mana yang perlu dibuat lebih dulu.',
     meta_title: 'Jasa Web Application & Dashboard | Biru Website Indonesia',
     meta_description: 'Web application custom untuk dashboard, database, multi-user, workflow, approval, laporan, dan integrasi.',
     keyword: 'jasa pembuatan web application',
@@ -189,11 +187,11 @@ const services = [
   },
   {
     slug: 'mobile-app', name: 'Mobile App', icon: 'phone',
-    summary: 'Pengalaman aplikasi dibuat dengan alur yang fokus, antarmuka responsif, dan ruang integrasi dengan backend atau sistem bisnis yang dibutuhkan.',
-    hero_title: 'Aplikasi untuk kebutuhan bisnis, dibangun sesuai cara kerja Anda.',
-    hero_text: 'Aplikasi Android/iOS yang terhubung dengan sistem di belakangnya.',
-    intro_title: 'Lebih dekat dengan pengguna melalui aplikasi di smartphone.',
-    intro_text: 'Fungsi aplikasi disusun sesuai kebutuhan pengguna dan terhubung dengan backend yang aman.',
+    summary: 'Aplikasi Android dan iOS yang tersambung ke server dan dashboard admin. Harga dihitung per proyek.',
+    hero_title: 'Aplikasi di HP pelanggan atau tim Anda.',
+    hero_text: 'Login, notifikasi, transaksi, atau fitur lain sesuai kebutuhan, tersambung ke server dan dashboard admin.',
+    intro_title: 'Fiturnya dibatasi pada yang benar-benar dipakai.',
+    intro_text: 'Kami menyusun daftar fitur bersama Anda, mulai dari yang paling penting, lalu menambah sisanya bertahap.',
     meta_title: 'Jasa Mobile App Custom | Biru Website Indonesia',
     meta_description: 'Mobile app custom untuk bisnis dengan login, dashboard, transaksi, notifikasi, backend, dan API.',
     keyword: 'jasa pembuatan aplikasi mobile',
@@ -204,11 +202,11 @@ const services = [
   },
   {
     slug: 'managed-hosting-server', name: 'Managed Hosting & Server', icon: 'server',
-    summary: 'Penyiapan dan pengelolaan infrastruktur untuk membantu deployment, keamanan dasar, backup, dan pemantauan layanan berjalan lebih terorganisir.',
-    hero_title: 'Infrastruktur yang dikelola. Website tetap fokus berjalan.',
-    hero_text: 'Hosting dan server terkelola dengan konfigurasi, keamanan, backup, dan pemantauan.',
-    intro_title: 'Hosting bukan hanya soal ruang penyimpanan.',
-    intro_text: 'Performa, keamanan, backup, dan pemantauan dikelola agar Anda dapat fokus pada bisnis.',
+    summary: 'Server dan hosting yang kami siapkan dan rawat: keamanan dasar, backup, SSL, email, dan pemantauan.',
+    hero_title: 'Hosting dan server yang kami rawat.',
+    hero_text: 'Konfigurasi, keamanan, backup terjadwal, dan pemantauan, jadi Anda tidak perlu mengurus server sendiri.',
+    intro_title: 'Yang perlu dijaga setelah website online.',
+    intro_text: 'Kecepatan, keamanan, backup, dan masa aktif SSL perlu dicek rutin. Kami yang mengerjakannya.',
     meta_title: 'Managed Hosting & Server | Biru Website Indonesia',
     meta_description: 'Hosting dan server terkelola dengan konfigurasi, keamanan, backup, monitoring, migrasi, SSL, DNS, dan email.',
     keyword: 'managed hosting server',
@@ -216,6 +214,17 @@ const services = [
     feature: [['Server configuration', 'Penyiapan web server dan runtime.'], ['Domain & DNS', 'Pengaturan domain dan rekaman DNS.'], ['SSL', 'Sertifikat HTTPS.'], ['Email hosting', 'Email dengan domain bisnis.'], ['Database', 'Penyiapan dan optimasi.'], ['Security', 'Pengerasan dasar dan pembaruan.'], ['Backup', 'Cadangan terjadwal.'], ['Monitoring', 'Pemantauan ketersediaan.']],
     packages: []
   }
+];
+
+
+// Proyek nyata (sudah tayang). Urutan = urutan tampil. published 0 = disembunyikan.
+const realProjects = [
+  { title: 'HM VIP Transindo', category: 'Company Profile', industry: 'Rental mobil Yogyakarta', tone: 'blue', url: 'https://hmviptransindo.co.id', image: '/img/portfolio/real/hm-vip-transindo.webp', description: 'Situs rental mobil dengan driver di Yogyakarta: daftar armada dan harga, paket wisata, wedding car, ulasan Google, dan tombol booking lewat WhatsApp.' },
+  { title: 'AKA Transport', category: 'Website Custom', industry: 'Rental mobil dan paket wisata', tone: 'sky', url: 'https://www.rentalmobiljogjakarta.com', image: '/img/portfolio/real/aka-transport.webp', description: 'Situs rental mobil Yogyakarta dengan cek ketersediaan unit berdasarkan tanggal, booking online, cek pesanan, katalog armada, paket wisata, dan FAQ.' },
+  { title: 'Korda Istimewa', category: 'Website Custom', industry: 'Komunitas rental mobil', tone: 'sand', url: 'https://www.kordaistimewa.com', image: '/img/portfolio/real/korda-istimewa.webp', description: 'Situs komunitas rental mobil DIY: pencarian garasi anggota terdekat, event, berita, cek data anggota, login anggota, dan katalog belanja KordaMarket.' },
+  { title: 'Nala Cipta', category: 'Company Profile', industry: 'Konsultan perencanaan daerah', tone: 'blue', url: 'https://nalacipta.id', image: '/img/portfolio/real/nala-cipta.webp', description: 'Company profile konsultan untuk pemerintah daerah: layanan hukum, ekonomi, lingkungan, dan teknik, blog kegiatan pendampingan, galeri, serta pintu masuk ke aplikasi Harmony.' },
+  { title: 'GPS Tracker Jogja', category: 'Landing Page', industry: 'Penjualan dan pemasangan GPS', tone: 'sky', url: 'https://www.gpsmurahjogja.my.id', image: '/img/portfolio/real/gps-murah-jogja.webp', description: 'Landing page penjualan dan pemasangan GPS tracker mobil dan motor di Yogyakarta: tiga pilihan produk dengan harga, cara pasang, tanya jawab, dan tombol konsultasi WhatsApp.' },
+  { title: 'Biru Website Indonesia', category: 'Company Profile', industry: 'Jasa pembuatan website', tone: 'sand', url: 'https://biruwebsite.my.id', image: '/img/portfolio/real/biru-website.webp', description: 'Situs ini sendiri: company profile dengan dashboard admin, formulir kontak, dan pengaturan SEO yang kami kelola sendiri.' }
 ];
 
 const portfolio = [
@@ -284,63 +293,66 @@ const portfolio = [
 ];
 
 const faqs = [
-  ['Apa yang perlu disiapkan?', 'Siapkan profil bisnis, logo, daftar layanan atau produk, foto, dan informasi kontak. Jika belum lengkap, kami bantu menyusun kerangkanya saat konsultasi.'],
-  ['Berapa lama pengerjaannya?', 'Bergantung pada jenis website dan kelengkapan materi. Landing page dapat selesai lebih cepat dibanding toko online atau web application. Estimasi diberikan setelah konsultasi.'],
-  ['Bisa memakai domain sendiri?', 'Bisa. Anda dapat memakai domain yang sudah dimiliki atau kami bantu mendaftarkan domain baru atas nama Anda.'],
-  ['Bisa mengelola konten sendiri?', 'Bisa, sesuai fitur website yang dipilih. Kami sertakan panduan pengelolaan agar Anda dapat memperbarui teks dan gambar.'],
-  ['Ada bantuan setelah website aktif?', 'Ada. Bantuan teknis dan konsultasi mengikuti cakupan layanan yang disepakati. Pengembangan tambahan dikerjakan sebagai pekerjaan terpisah.']
+  ['Apa yang perlu saya siapkan?', 'Logo, foto produk atau tempat usaha, daftar layanan atau produk, dan kontak. Kalau belum lengkap tidak apa-apa; kami bantu menyusun kerangkanya saat konsultasi.'],
+  ['Berapa lama pengerjaannya?', 'Landing page sekitar 2 hari, company profile dan toko online sekitar 6 hari, dihitung sejak materi lengkap. Untuk website custom dan aplikasi, perkiraannya kami berikan setelah kebutuhannya jelas.'],
+  ['Boleh pakai domain sendiri?', 'Boleh. Kalau belum punya, kami daftarkan atas nama Anda.'],
+  ['Berapa biaya perpanjangan?', 'Paket standar diperpanjang Rp 500.000 per tahun. Rinciannya kami jelaskan sebelum Anda memesan.'],
+  ['Bisa ubah isi website sendiri?', 'Bisa untuk website yang punya dashboard, misalnya toko online dan website berita. Untuk jenis lain, tanyakan saat konsultasi.'],
+  ['Ada bantuan setelah website tayang?', 'Ada, cakupannya tergantung paket. Revisi dan pembaruan isi setelah tayang tidak termasuk, tetapi bisa dikerjakan dengan biaya terpisah.']
 ];
 
 const articles = [
   {
     slug: 'memilih-jenis-website', category: 'Panduan Website', label: 'Jenis Website',
     title: 'Memilih Jenis Website Sesuai Kebutuhan Bisnis',
-    excerpt: 'Company profile, landing page, toko online, atau website custom? Kenali perbedaan dan kapan masing-masing paling tepat.',
+    excerpt: 'Company profile, landing page, toko online, atau website custom? Cara memilihnya berdasarkan apa yang Anda jual dan apa yang Anda ingin pengunjung lakukan.',
     meta_description: 'Panduan memilih jenis website yang sesuai kebutuhan bisnis: company profile, landing page, toko online, portal berita, hingga custom.',
-    body_html: `<p>Memilih jenis website bukan soal mana yang paling canggih, tetapi mana yang paling sesuai dengan tujuan Anda. Mulailah dengan satu pertanyaan: apa yang harus dilakukan pengunjung setelah membuka website Anda?</p>
-<h2>Mulai dari Tujuan Utama Website</h2>
-<p>Tuliskan satu tujuan utama, misalnya membangun kepercayaan, mengumpulkan calon pelanggan, atau menjual produk. Tujuan ini menentukan jenis website dan fitur yang diperlukan.</p>
-<h2>Company Profile untuk Membangun Kredibilitas</h2>
-<p>Cocok jika Anda perlu menampilkan profil perusahaan, layanan, pengalaman, dan kontak dalam satu tempat yang resmi.</p>
-<h2>Landing Page untuk Tujuan yang Lebih Terarah</h2>
-<p>Cocok untuk satu penawaran, kampanye, atau pendaftaran. Karena hanya satu halaman, pesan menjadi lebih fokus.</p>
-<h2>Toko Online untuk Katalog dan Penjualan</h2>
-<p>Cocok jika pelanggan perlu memilih produk, membayar, dan memantau pesanan secara online.</p>
-<h2>Website Custom untuk Kebutuhan Khusus</h2>
-<p>Pilih jika Anda membutuhkan fitur yang tidak tersedia pada paket standar, seperti booking, direktori, atau integrasi sistem.</p>`
+    body_html: `<p>Sebelum memilih jenis website, jawab dulu satu pertanyaan: setelah membuka website Anda, apa yang Anda ingin pengunjung lakukan? Menelepon, memesan, atau sekadar yakin bahwa usaha Anda nyata.</p>
+<h2>Ingin dipercaya: company profile</h2>
+<p>Cocok untuk jasa, kontraktor, konsultan, atau perusahaan yang calon kliennya biasa mengecek dulu sebelum menghubungi. Isinya profil, layanan, proyek yang sudah dikerjakan, dan kontak. Di kami, paket ini mulai Rp 1.500.000.</p>
+<h2>Ingin satu hal terjadi: landing page</h2>
+<p>Satu halaman untuk satu penawaran, misalnya jasa pasang GPS atau paket wisata. Pengunjung membaca, lalu menekan tombol WhatsApp atau mengisi formulir. Mulai Rp 500.000.</p>
+<h2>Berjualan produk: toko online</h2>
+<p>Pelanggan perlu memilih produk, membayar, dan menghitung ongkir sendiri, sementara Anda perlu dashboard untuk melihat pesanan. Mulai Rp 2.500.000.</p>
+<h2>Alurnya khusus: website custom</h2>
+<p>Booking, direktori, atau cek ketersediaan unit seperti pada situs rental mobil. Kebutuhannya dibahas dulu, lalu biayanya dihitung.</p>
+<h2>Masih ragu?</h2>
+<p>Mulai dari yang paling kecil. Landing page bisa dikembangkan menjadi company profile ketika usaha Anda siap.</p>`
   },
   {
     slug: 'persiapan-membuat-website', category: 'Persiapan Website', label: 'Materi Website',
     title: 'Materi yang Perlu Disiapkan Sebelum Membuat Website',
-    excerpt: 'Daftar materi yang mempercepat pengerjaan: logo, naskah, foto, kontak, dan referensi tampilan.',
+    excerpt: 'Materi yang sering terlambat dikirim dan membuat website molor: logo, naskah, foto, dan kontak.',
     meta_description: 'Daftar materi yang perlu disiapkan sebelum membuat website agar proses pengerjaan lebih cepat dan hasil lebih sesuai.',
-    body_html: `<p>Keterlambatan website paling sering disebabkan oleh materi yang belum siap, bukan oleh proses teknisnya. Berikut daftar yang sebaiknya disiapkan.</p>
-<h2>Identitas Bisnis</h2>
-<p>Logo dalam format vektor atau PNG berukuran besar, nama bisnis, serta warna merek jika ada.</p>
+    body_html: `<p>Website jarang molor karena urusan teknis. Penyebab paling sering adalah materi yang belum siap. Ini daftar yang bisa Anda kumpulkan sebelum konsultasi.</p>
+<h2>Logo</h2>
+<p>File PNG berlatar transparan atau file vektor. Kalau belum punya logo, bilang saja; nama usaha dengan huruf yang rapi sudah cukup untuk memulai.</p>
 <h2>Naskah</h2>
-<p>Profil singkat, daftar layanan atau produk, keunggulan, dan pertanyaan yang sering diajukan pelanggan.</p>
-<h2>Foto dan Visual</h2>
-<p>Foto produk, tim, atau lokasi dengan kualitas baik. Pastikan Anda memiliki hak untuk menggunakannya.</p>
-<h2>Informasi Kontak</h2>
-<p>Alamat, nomor telepon, WhatsApp, email, dan jam operasional.</p>
-<h2>Referensi</h2>
-<p>Dua sampai tiga website yang Anda sukai beserta alasannya membantu kami memahami arah tampilan.</p>`
+<p>Profil singkat, daftar layanan atau produk beserta harga, dan pertanyaan yang sering diajukan pelanggan. Untuk paket company profile dan landing page, kami bantu menulis naskahnya, tetapi Anda tetap perlu memberi fakta: sejak kapan berdiri, melayani siapa, dan apa yang membedakan Anda.</p>
+<h2>Foto</h2>
+<p>Foto produk, tempat usaha, atau tim yang Anda ambil sendiri lebih meyakinkan daripada foto stok. Kamera HP sekarang sudah cukup. Pastikan Anda berhak memakainya.</p>
+<h2>Kontak</h2>
+<p>Nomor WhatsApp, email, alamat, dan jam buka. Kalau ada lokasi di Google Maps, kirim tautannya.</p>
+<h2>Contoh website yang Anda suka</h2>
+<p>Dua atau tiga saja, beserta alasannya. Ini membantu kami menangkap selera Anda lebih cepat daripada penjelasan panjang.</p>`
   },
   {
     slug: 'merawat-informasi-website', category: 'Setelah Online', label: 'Informasi Website',
     title: 'Merawat Informasi Website Setelah Peluncuran',
-    excerpt: 'Website yang sudah online tetap perlu dirawat: informasi, keamanan, dan cadangan data.',
+    excerpt: 'Yang perlu dicek setelah website tayang: kontak, harga, keamanan, backup, dan masa aktif domain.',
     meta_description: 'Panduan merawat informasi, keamanan, dan cadangan website setelah peluncuran agar tetap relevan dan aman.',
-    body_html: `<p>Peluncuran bukan akhir pekerjaan. Website yang informasinya usang justru menurunkan kepercayaan pengunjung.</p>
-<h2>Perbarui Informasi Secara Berkala</h2>
-<p>Periksa alamat, nomor kontak, jam operasional, dan daftar layanan minimal setiap tiga bulan.</p>
-<h2>Jaga Keamanan</h2>
-<p>Gunakan kata sandi yang kuat dan unik, batasi jumlah pengguna admin, dan perbarui perangkat lunak secara rutin.</p>
-<h2>Pastikan Ada Cadangan</h2>
-<p>Cadangan harian membantu pemulihan saat terjadi kesalahan. Uji pemulihannya sesekali.</p>
-<h2>Pantau Kinerja</h2>
-<p>Perhatikan halaman yang paling sering dibuka dan pertanyaan yang masuk, lalu gunakan sebagai dasar perbaikan konten.</p>`
+    body_html: `<p>Website yang sudah tayang tetap perlu dilihat sesekali. Nomor yang tidak aktif atau harga lama lebih merugikan daripada tidak punya website.</p>
+<h2>Cek informasi tiap tiga bulan</h2>
+<p>Buka website Anda seperti pelanggan: coba tombol WhatsApp, lalu periksa alamat, jam buka, dan harga. Perbaiki yang sudah berubah.</p>
+<h2>Kata sandi dan akses</h2>
+<p>Pakai kata sandi yang panjang dan berbeda untuk setiap layanan. Hapus akses orang yang sudah tidak bekerja sama dengan Anda.</p>
+<h2>Backup</h2>
+<p>Pastikan ada cadangan data secara berkala, dan tanyakan kapan terakhir cadangan itu diuji pemulihannya.</p>
+<h2>Masa aktif domain dan hosting</h2>
+<p>Catat tanggal jatuh temponya. Website yang mati karena domain kedaluwarsa adalah masalah yang paling mudah dihindari. Di paket standar kami, perpanjangan Rp 500.000 per tahun.</p>
+<h2>Lihat apa yang dicari pengunjung</h2>
+<p>Kalau memakai Google Analytics, lihat halaman yang paling sering dibuka dan pertanyaan yang masuk lewat WhatsApp, lalu perbaiki isinya berdasarkan itu.</p>`
   }
 ];
 
-module.exports = { settings, pages, services, std, portfolio, faqs, articles };
+module.exports = { settings, pages, services, std, portfolio, realProjects, faqs, articles };

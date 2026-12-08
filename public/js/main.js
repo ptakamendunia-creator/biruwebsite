@@ -44,6 +44,18 @@
     update();
   }
 
+  // Sembunyikan tombol WhatsApp saat CTA atau footer terlihat
+  var wa = document.querySelector('.wa-float');
+  var wrap = document.querySelectorAll('.cta-section, .site-footer');
+  if (wa && wrap.length && 'IntersectionObserver' in window) {
+    var visible = new Set();
+    var wio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
+      wa.classList.toggle('is-hidden', visible.size > 0);
+    });
+    wrap.forEach(function (el) { wio.observe(el); });
+  }
+
   // Reveal saat scroll
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

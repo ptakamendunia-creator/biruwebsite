@@ -167,7 +167,9 @@ CREATE TABLE audit_log (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 `
-  }
+  },
+  { name: '002_revisi_naskah_2026_12', run: (d) => require('./content-migrations').reviseCopy(d) },
+  { name: '003_portofolio_proyek_nyata', run: (d) => require('./content-migrations').addRealPortfolio(d) }
 ];
 
 function migrate() {
@@ -178,7 +180,8 @@ function migrate() {
     if (done.has(m.name)) continue;
     db.exec('BEGIN');
     try {
-      db.exec(m.sql);
+      if (m.sql) db.exec(m.sql);
+      if (m.run) m.run(db);
       db.prepare('INSERT INTO schema_migrations (name) VALUES (?)').run(m.name);
       db.exec('COMMIT');
       applied.push(m.name);
