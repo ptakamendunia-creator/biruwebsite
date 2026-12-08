@@ -21,7 +21,7 @@
     <% if (heroItem) { %>
     <div class="hero-visual">
       <div class="browser">
-        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>contoh-tampilan-website</span></div>
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= heroItem.url ? heroItem.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'contoh-tampilan-website' %></span></div>
         <img class="hero-shot" src="<%= heroItem.image %>" alt="Tampilan situs <%= heroItem.title.replace(/^Contoh\s+/i, '') %>" width="1200" height="675" fetchpriority="high" decoding="async">
       </div>
       <div class="float-card" aria-hidden="true"><span class="float-ico"><%- icon('check', 16) %></span><div><b><%= heroItem.title %></b><small><%= heroItem.url ? 'Sudah tayang' : 'Contoh rancangan' %><%= heroItem.industry ? ' · ' + heroItem.industry : '' %></small></div></div>
