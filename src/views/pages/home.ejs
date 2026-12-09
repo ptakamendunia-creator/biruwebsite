@@ -17,14 +17,30 @@
         <li><%- icon('check-circle', 16) %> Tampil rapi di HP</li>
       </ul>
     </div>
-    <% const heroItem = portfolio.find(function (p) { return p.image; }); %>
-    <% if (heroItem) { %>
+    <% if (slides && slides.length) { %>
     <div class="hero-visual">
-      <div class="browser">
-        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= heroItem.url ? heroItem.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'contoh-tampilan-website' %></span></div>
-        <img class="hero-shot" src="<%= heroItem.image %>" alt="Tampilan situs <%= heroItem.title.replace(/^Contoh\s+/i, '') %>" width="1200" height="675" fetchpriority="high" decoding="async">
+      <div class="slides" id="hero-slides" role="region" aria-roledescription="carousel" aria-label="Contoh hasil kerja kami" tabindex="0">
+        <% slides.forEach(function (it, i) { %>
+        <figure class="slide<%= i === 0 ? ' is-active' : '' %>" role="group" aria-roledescription="slide" aria-label="<%= (i + 1) %> dari <%= slides.length %>: <%= it.title %>">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= it.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '') %></span></div>
+            <div class="shot-wrap"><img class="hero-shot" src="<%= it.image %>" alt="Tampilan situs <%= it.title %>" width="1200" height="600"<% if (i === 0) { %> fetchpriority="high" decoding="async"<% } else { %> loading="lazy" decoding="async"<% } %>></div>
+          </div>
+          <% if (it.admin_image) { %><div class="admin-peek" aria-hidden="true"><img src="<%= it.admin_image %>" alt="" width="1200" height="600" loading="lazy" decoding="async"><span>Halaman admin</span></div><% } %>
+          <figcaption class="float-card"><span class="float-ico"><%- icon('check', 16) %></span><div><b><%= it.title %></b><small>Sudah tayang<%= it.industry ? ' · ' + it.industry : '' %></small></div></figcaption>
+        </figure>
+        <% }) %>
       </div>
-      <div class="float-card" aria-hidden="true"><span class="float-ico"><%- icon('check', 16) %></span><div><b><%= heroItem.title %></b><small><%= heroItem.url ? 'Sudah tayang' : 'Contoh rancangan' %><%= heroItem.industry ? ' · ' + heroItem.industry : '' %></small></div></div>
+      <% if (slides.length > 1) { %>
+      <div class="slides-nav">
+        <button type="button" class="s-btn s-prev" aria-label="Slide sebelumnya"><%- icon('arrow-right', 14) %></button>
+        <div class="s-dots" role="group" aria-label="Pilih slide">
+          <% slides.forEach(function (it, i) { %><button type="button" class="s-dot<%= i === 0 ? ' is-active' : '' %>" aria-label="Slide <%= i + 1 %>: <%= it.title %>"<%= i === 0 ? ' aria-current=true' : '' %>><i></i></button><% }) %>
+        </div>
+        <button type="button" class="s-btn s-next" aria-label="Slide berikutnya"><%- icon('arrow-right', 14) %></button>
+        <button type="button" class="s-btn s-pause" aria-label="Jeda pergantian otomatis" aria-pressed="false"><span class="ic-pause"></span></button>
+      </div>
+      <% } %>
     </div>
     <% } else { %>
     <div class="hero-visual" aria-hidden="true">
@@ -103,12 +119,12 @@
   </div>
 </section>
 
-<section class="section section-white" id="portofolio">
+<section class="section section-night" id="portofolio">
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow">Portofolio</span>
       <h2>Situs yang sudah kami kerjakan.</h2>
-      <p class="lead">Proyek berlabel “Sudah tayang” bisa Anda buka langsung. Yang berlabel “Contoh” adalah rancangan untuk bidang usaha lain.</p>
+      <p class="lead">Beberapa proyek bisa Anda buka langsung. Yang punya dashboard admin kami tampilkan juga, supaya terlihat apa yang Anda kelola setelah situs tayang.</p>
     </div>
     <div class="grid grid-2">
       <% portfolio.slice(0, 6).forEach(function (it) { %><%- include('../partials/portfolio-card', { it: it }) %><% }) %>

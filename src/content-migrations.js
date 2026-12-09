@@ -64,4 +64,12 @@ function hideBrandSamples(db) {
   BRAND_SAMPLES.forEach(n => hide.run(n));
 }
 
-module.exports = { reviseCopy, addRealPortfolio, hideBrandSamples };
+// Gambar katalog diperbarui (rasio 2:1) dan tangkapan halaman admin ditambahkan.
+// Berkas gambar ada di repo, jadi aman dipakai di produksi.
+function refreshRealImages(db) {
+  const { realProjects } = require('./seed-data');
+  const up = db.prepare('UPDATE portfolio SET image = ?, admin_image = ? WHERE url = ?');
+  realProjects.forEach(p => up.run(p.image, p.admin || '', p.url));
+}
+
+module.exports = { reviseCopy, addRealPortfolio, hideBrandSamples, refreshRealImages };

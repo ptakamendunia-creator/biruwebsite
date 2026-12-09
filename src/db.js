@@ -170,7 +170,9 @@ CREATE TABLE audit_log (
   },
   { name: '002_revisi_naskah_2026_12', run: (d) => require('./content-migrations').reviseCopy(d) },
   { name: '003_portofolio_proyek_nyata', run: (d) => require('./content-migrations').addRealPortfolio(d) },
-  { name: '004_sembunyikan_contoh_bermerek', run: (d) => require('./content-migrations').hideBrandSamples(d) }
+  { name: '004_sembunyikan_contoh_bermerek', run: (d) => require('./content-migrations').hideBrandSamples(d) },
+  { name: '005_portofolio_gambar_admin', sql: "ALTER TABLE portfolio ADD COLUMN admin_image TEXT NOT NULL DEFAULT '';" },
+  { name: '006_gambar_katalog_baru', run: (d) => require('./content-migrations').refreshRealImages(d) }
 ];
 
 function migrate() {

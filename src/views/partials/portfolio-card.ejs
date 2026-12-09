@@ -1,8 +1,15 @@
-<% const live = !!it.url; %>
-<article class="work-card tone-<%= it.tone %> reveal" data-cat="<%= it.category %>">
-  <div class="work-thumb" role="img" aria-label="<%= live ? 'Tangkapan layar situs ' + it.title : 'Ilustrasi contoh rancangan: ' + it.title %>">
-    <% if (it.image) { %><img src="<%= it.image %>" alt="<%= live ? 'Tampilan situs ' : 'Contoh tampilan website: ' %><%= it.title.replace(/^Contoh\s+/i, '') %>" loading="lazy" width="1200" height="675"><% } else { %><div class="mock"><i></i><i></i><i></i><b></b><b></b><b></b></div><% } %>
-    <span class="work-badge<%= live ? ' is-live' : '' %>"><%= live ? 'Sudah tayang' : 'Contoh' %></span>
+<% const live = !!it.url; const hasAdmin = !!it.admin_image; %>
+<article class="work-card tone-<%= it.tone %> reveal" data-cat="<%= it.category %>" data-view="site">
+  <div class="work-thumb">
+    <% if (it.image) { %><img class="shot shot-site" src="<%= it.image %>" alt="Tampilan situs <%= it.title %>" loading="lazy" decoding="async" width="1200" height="600"><% } else { %><div class="mock" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div><% } %>
+    <% if (hasAdmin) { %><img class="shot shot-admin" src="<%= it.admin_image %>" alt="Tampilan halaman admin <%= it.title %>" loading="lazy" decoding="async" width="1200" height="600"><% } %>
+    <% if (live) { %><span class="work-badge is-live">Sudah tayang</span><% } %>
+    <% if (hasAdmin) { %>
+    <div class="work-tabs" role="group" aria-label="Pilih tampilan <%= it.title %>">
+      <button type="button" class="is-on" data-view="site" aria-pressed="true">Situs</button>
+      <button type="button" data-view="admin" aria-pressed="false">Admin</button>
+    </div>
+    <% } %>
   </div>
   <div class="work-body">
     <span class="eyebrow"><%= it.category %><% if (it.industry) { %> · <%= it.industry %><% } %></span>

@@ -37,7 +37,7 @@ const articles = (limit = 50) => all('SELECT * FROM articles WHERE published = 1
 router.get('/', (req, res) => {
   const f = faqs();
   render(res, 'pages/home', { ...meta('home'), ld: [seo.faqPage(f)] }, {
-    services: servicesWithCounts(), portfolio: portfolioItems(8), faqs: f, articles: articles(3),
+    services: servicesWithCounts(), portfolio: portfolioItems(8), slides: portfolioItems(20).filter(p => p.image && p.url).slice(0, 6), faqs: f, articles: articles(3),
     steps: all("SELECT title, text FROM service_items WHERE service_id = (SELECT id FROM services ORDER BY sort LIMIT 1) AND kind = 'step' ORDER BY sort"),
     testimonials: all('SELECT * FROM testimonials WHERE published = 1 ORDER BY sort LIMIT 3')
   });

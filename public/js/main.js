@@ -65,6 +65,72 @@
     items.forEach(function (el) { io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add('in'); }); }
 
+  // Header: bayangan setelah scroll
+  var hdr = document.querySelector('.site-header');
+  if (hdr) {
+    var hs = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', hs, { passive: true }); hs();
+  }
+
+  // Tab Situs/Admin pada kartu portofolio
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.work-tabs button');
+    if (!b) return;
+    var card = b.closest('.work-card');
+    card.setAttribute('data-view', b.getAttribute('data-view'));
+    card.querySelectorAll('.work-tabs button').forEach(function (x) {
+      var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on));
+    });
+  });
+
+  // Carousel hero: pindah otomatis saat animasi progres selesai
+  var wrapEl = document.getElementById('hero-slides');
+  if (wrapEl) {
+    var visual = wrapEl.parentNode;
+    var slides = wrapEl.querySelectorAll('.slide');
+    var dots = visual.querySelectorAll('.s-dot');
+    var idx = 0, flags = { hover: false, manual: false, hidden: false, off: false };
+    var go = function (n) {
+      n = (n + slides.length) % slides.length;
+      if (n === idx) return;
+      slides.forEach(function (sl) { sl.classList.remove('is-out'); });
+      slides[idx].classList.remove('is-active'); slides[idx].classList.add('is-out');
+      slides[n].classList.add('is-active');
+      dots.forEach(function (d, i) {
+        d.classList.remove('is-active'); d.removeAttribute('aria-current');
+        if (i === n) { void d.offsetWidth; d.classList.add('is-active'); d.setAttribute('aria-current', 'true'); }
+      });
+      idx = n;
+    };
+    var sync = function () { visual.classList.toggle('is-paused', flags.hover || flags.manual || flags.hidden || flags.off); };
+    visual.addEventListener('animationend', function (e) { if (e.target.parentNode && e.target.parentNode.classList.contains('s-dot')) go(idx + 1); });
+    var prev = visual.querySelector('.s-prev'), next = visual.querySelector('.s-next'), pz = visual.querySelector('.s-pause');
+    if (prev) prev.addEventListener('click', function () { go(idx - 1); });
+    if (next) next.addEventListener('click', function () { go(idx + 1); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
+    if (pz) pz.addEventListener('click', function () {
+      flags.manual = !flags.manual; pz.setAttribute('aria-pressed', String(flags.manual));
+      pz.setAttribute('aria-label', flags.manual ? 'Putar pergantian otomatis' : 'Jeda pergantian otomatis'); sync();
+    });
+    wrapEl.addEventListener('mouseenter', function () { flags.hover = true; sync(); });
+    wrapEl.addEventListener('mouseleave', function () { flags.hover = false; sync(); });
+    wrapEl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(idx + 1); } else if (e.key === 'ArrowLeft') { go(idx - 1); }
+    });
+    var sx = null;
+    wrapEl.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    wrapEl.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? idx + 1 : idx - 1);
+    });
+    wrapEl.addEventListener('pointercancel', function () { sx = null; });
+    document.addEventListener('visibilitychange', function () { flags.hidden = document.hidden; sync(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { flags.off = !en[0].isIntersecting; sync(); }).observe(visual);
+    }
+  }
+
   // Filter portofolio
   var filters = document.querySelectorAll('.filter');
   if (filters.length) {
