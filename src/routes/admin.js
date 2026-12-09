@@ -187,7 +187,7 @@ function readRow(r, body, media) {
     if (f.type === 'html') v = sanitizeHtml(v.slice(0, 100000), HTML_OPTS);
     else v = v.slice(0, f.max || (f.type === 'textarea' ? 5000 : 200));
     if (f.type === 'select') { const opts = fieldOptions(f).map(o => String(o.value ?? o)); if (v === '' && f.required) errors[f.name] = `${f.label} wajib dipilih.`; else if (v !== '' && !opts.includes(v)) errors[f.name] = `${f.label} tidak valid.`; }
-    if (f.type === 'image' && v && !/^\/uploads\/[\w.-]+$/.test(v)) errors[f.name] = 'Pilih gambar dari daftar media.';
+    if (f.type === 'image' && v && !/^\/(uploads|img\/portfolio\/real)\/[\w.-]+$/.test(v)) errors[f.name] = 'Pilih gambar dari daftar media.';
     if (f.type === 'slug' && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) errors[f.name] = `${f.label} hanya huruf kecil, angka, dan tanda hubung.`;
     if (f.type === 'url' && v && !/^https?:\/\/\S+$/.test(v)) errors[f.name] = `${f.label} harus diawali http:// atau https://.`;
     if (f.type === 'date' && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) errors[f.name] = `${f.label} harus berformat YYYY-MM-DD.`;

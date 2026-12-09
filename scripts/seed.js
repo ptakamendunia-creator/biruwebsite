@@ -26,9 +26,9 @@ tx(() => {
     });
   }
   if (count('portfolio') === 0) {
-    const ins = db.prepare('INSERT INTO portfolio (title,category,industry,tone,url,image,description,sort) VALUES (?,?,?,?,?,?,?,?)');
-    d.realProjects.forEach((p, i) => ins.run(p.title, p.category, p.industry, p.tone, p.url, p.image, p.description, i - 100));
-    d.portfolio.forEach((p, i) => ins.run(p[0], p[1], p[2], p[3], p[4], p[5], 'Contoh rancangan untuk menggambarkan pendekatan.', i));
+    const ins = db.prepare('INSERT INTO portfolio (title,category,industry,tone,url,image,admin_image,description,sort) VALUES (?,?,?,?,?,?,?,?,?)');
+    d.realProjects.forEach((p, i) => ins.run(p.title, p.category, p.industry, p.tone, p.url, p.image, p.admin || '', p.description, i - 100));
+    d.portfolio.forEach((p, i) => ins.run(p[0], p[1], p[2], p[3], p[4], p[5], '', 'Contoh rancangan untuk menggambarkan pendekatan.', i));
   }
   if (count('faqs') === 0) {
     const ins = db.prepare('INSERT INTO faqs (question,answer,sort) VALUES (?,?,?)');

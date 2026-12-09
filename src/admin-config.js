@@ -60,7 +60,8 @@ const RESOURCES = {
       { name: 'category', label: 'Kategori', type: 'text', required: true, max: 60, default: 'Company Profile', help: 'Dipakai sebagai filter, mis. Company Profile, Landing Page, Toko Online.' },
       { name: 'industry', label: 'Industri', type: 'text', max: 60 },
       { name: 'url', label: 'URL website (opsional)', type: 'url', max: 250 },
-      { name: 'image', label: 'Gambar', type: 'image' },
+      { name: 'image', label: 'Gambar tampilan situs', type: 'image' },
+      { name: 'admin_image', label: 'Gambar halaman admin (opsional)', type: 'image', help: 'Tangkapan layar dashboard atau halaman admin proyek ini. Tampil sebagai tab kedua di kartu portofolio.' },
       { name: 'tone', label: 'Warna latar (jika tanpa gambar)', type: 'select', options: toneOptions, default: 'blue' },
       { name: 'description', label: 'Deskripsi', type: 'textarea', max: 500 },
       common.sort, common.published
